@@ -4,7 +4,7 @@ Composition: Number of dactyls and spondees in each line
 
 Arrangement: Specific placement of each dactyl and spondee 
 
-Out of the six feet of a line of hexameter, five of them can either be a dactyl or spondee; this variation creates the difficulty in scanning a line. To determine how many different possible lines can exist, each different ‘composition’ must be analyzed. There are 6 different compositions, ranging from 5 dactyls to 5 spondees and everything in-between. The permutations in Table 1 account for the fact that to spondees next to each other are identical. 
+Out of the six feet of a line of hexameter, five of them can either be a dactyl or spondee; this variation creates the difficulty in scanning a line. To determine how many different possible lines can exist, each different ‘composition’ must be analyzed. There are 6 different compositions, ranging from 5 dactyls to 5 spondees and everything in-between. The permutations in Table 1 account for the fact that two spondees or dactyls next to each other produce an identical arrangement. 
 
 Table 1  
 
@@ -20,4 +20,43 @@ The file parserByRegex2.sc is my first attempt at scanning the _Iliad_. Its name
 
 Each arrangement is written as a regular expression, for example: 
 
- 
+    val arrang4_2="""\A(-|\?)\?\?(-|\?)(-|\?)(-|\?)(-|\?)(-|\?)\?\?(-|\?)\?\?(-|\?)(-|\?)\z""".r
+
+This accounts for the composition of the line by using the start of input (\A) and end of input (\z) characters. It also matches the specific arrangement, allowing for short syllables to become long, but long syllables cannot be marked short. This first parser produced the data found in Table 2. 
+
+|Arrangement|Count|
+|:-:|--- |
+|6_1|   2903|
+|5_5|	170|
+5_4|	1283
+5_3|	650
+5_2|	2097
+5_1|	2136
+4_10|	30
+4_9|	113
+4_8|	910
+4_7|	149
+4_6|	894
+4_5|	434
+4_4|	49
+4_3|	233
+4_2|	503
+4_1|	1153
+3_10|	487
+3_9|	132
+3_8|	25
+3_7|	106
+3_6|	25
+3_5|	52
+3_4|	194
+3_3|	92
+3_2|	43
+3_1|	15
+2_5|	41
+2_4|	11
+2_3|	21
+2_2|	5
+2_1|	11
+1_1|	2
+fails|	554
+sum|	15523  
