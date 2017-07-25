@@ -1,4 +1,4 @@
-s= spondee ( - - ) 
+s= spondee ( - - )   
 d= dactyl (- u u) 
 
 1.1 S S S S S X  
