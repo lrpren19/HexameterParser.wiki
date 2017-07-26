@@ -87,3 +87,60 @@ The parser chose the first reading over the second reading because of two vowels
 My other concern, though I have found no evidence of this in the first 100 lines, is that there might be an instance where two different readings of the line are possible, or at least are possible according to this program, but the program only marks one. The parser matches the lines against the various hexameter arrangements one at a time, and if the line matches, it replaces the line with its identification number. So, if a line a could scan two different ways, it would just be marked as the first arrangement it was checked against that it matches. 
 	
 I also noticed that it seems lines that the program can’t scan appear in groups. 
+
+#HexameterParser.scala
+
+At the suggestion of Prof. Smith, I started to turn parserByRegex2.sc into an object containing a series of discrete functions in the file HexameterParser.scala. I made several small changes to the steps leading up to scanning the lines, but nothing drastic. I did, however, make a large change to the actual scanning process, described in the function 'scanner'. I addressed the problem of lines that can be scanned multiple ways according to the rules of the program. Table 3 the distribution of uncertain lines: 
+
+**Table 3**
+
+
+|Possible Ways To Scan a Line| Count|
+|:-:|---|
+Failed|	554
+1|	14057
+2|	708
+3|	155
+4|	42
+5|	6
+6|	2
+7|	3
+
+Table 4 Shows how many different times the scanner counted an arrangement:
+
+**Table4**
+
+|Arrangement|Count|
+|:-:|---|
+1_1|	|5
+2_1|	25
+2_2|	15
+2_3|	39
+2_4|	17
+2_5|	71
+3_1|	22
+3_10|	590
+3_2|	60
+3_3|	113
+3_4|	234
+3_5|	78
+3_6|	44
+3_7|	177
+3_8|	41
+3_9|	168
+4_1|	1248
+4_10|	62
+4_2|	558
+4_3|	290
+4_4|	98
+4_5|	533
+4_6|	984
+4_7|	202
+4_8|	1010
+4_9|	193
+5_1|	2121
+5_2|	2180
+5_3|	762
+5_4|	1301
+5_5|	251
+6_1|	2677
