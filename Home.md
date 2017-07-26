@@ -97,50 +97,52 @@ At the suggestion of Prof. Smith, I started to turn parserByRegex2.sc into an ob
 
 |Possible Ways To Scan a Line| Count|
 |:-:|---|
-Failed|	554
-1|	14057
-2|	708
-3|	155
-4|	42
-5|	6
-6|	2
-7|	3
+Failed|	562
+1|	14226
+2|	610
+3|	103
+4|	24
+5|	2
 
-Table 4 Shows how many different times the scanner counted an arrangement:
+
+'Failed' refers to those lines to which the parser could not match any arrangement.
+
+
+Table 4 Shows how many different times the scanner counted a possible arrangement (note that this is far over the total number of lines in *The Iliad*) :
 
 **Table4**
 
 |Arrangement|Count|
 |:-:|---|
 1_1|	5
-2_1|	25
-2_2|	15
-2_3|	39
+2_1|	23
+2_2|	14
+2_3|	38
 2_4|	17
 2_5|	71
 3_1|	22
-3_10|	590
-3_2|	60
-3_3|	113
-3_4|	234
-3_5|	78
-3_6|	44
-3_7|	177
-3_8|	41
-3_9|	168
-4_1|	1248
-4_10|	62
-4_2|	558
-4_3|	290
-4_4|	98
-4_5|	533
-4_6|	984
-4_7|	202
-4_8|	1010
-4_9|	193
-5_1|	2121
-5_2|	2180
-5_3|	762
-5_4|	1301
-5_5|	251
-6_1|	2677
+3_2|	53
+3_3|	111
+3_4|	227
+3_5|	71
+3_6|	42
+3_7|	172
+3_8|	38
+3_9|	160
+3_10|	580
+4_1|	1235
+4_2|	539
+4_3|	272
+4_4|	86
+4_5|	507
+4_6|	953
+4_7|	194
+4_8|	997
+4_9|	183
+4_10|	57
+5_1|	2089
+5_2|	2165
+5_3|	737
+5_4|	1285
+5_5|	242
+6_1|	2676
