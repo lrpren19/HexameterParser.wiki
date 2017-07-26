@@ -88,7 +88,7 @@ My other concern, though I have found no evidence of this in the first 100 lines
 	
 I also noticed that it seems lines that the program can’t scan appear in groups. 
 
-#HexameterParser.scala
+#  HexameterParser.scala
 
 At the suggestion of Prof. Smith, I started to turn parserByRegex2.sc into an object containing a series of discrete functions in the file HexameterParser.scala. I made several small changes to the steps leading up to scanning the lines, but nothing drastic. I did, however, make a large change to the actual scanning process, described in the function 'scanner'. I addressed the problem of lines that can be scanned multiple ways according to the rules of the program. Table 3 the distribution of uncertain lines: 
 
@@ -112,7 +112,7 @@ Table 4 Shows how many different times the scanner counted an arrangement:
 
 |Arrangement|Count|
 |:-:|---|
-1_1|	|5
+1_1|	5
 2_1|	25
 2_2|	15
 2_3|	39
