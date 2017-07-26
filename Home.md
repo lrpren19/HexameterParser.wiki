@@ -6,7 +6,7 @@ Arrangement: Specific placement of each dactyl and spondee
 
 Out of the six feet of a line of hexameter, five of them can either be a dactyl or spondee; this variation creates the difficulty in scanning a line. To determine how many different possible lines can exist, each different ‘composition’ must be analyzed. There are 6 different compositions, ranging from 5 dactyls to 5 spondees and everything in-between. The permutations in Table 1 account for the fact that two spondees or dactyls next to each other produce an identical arrangement. 
 
-Table 1  
+**Table 1**
 
 |5 Dactyls |  4D 3S |    3D 2S   |    2D 3S   |  1D 4S | 5 Spondees |  
 |----------|--------|------------|------------|--------|------------| 
@@ -16,6 +16,12 @@ Using this method, it becomes clear that a total of 32 different arrangements ar
 
 # parserByRegex2
 
+## Overview:
+
+The parser scanned all but 554 lines of The Iliad, in other words it scanned 96% of the epic. The parser works as it was intended to. It does not make ‘mistakes’ per say, but it does give a specific reading of the meter, not necessarily the only one. 
+***
+
+
 The file parserByRegex2.sc is my first attempt at scanning the _Iliad_. Its name includes "regex" because I found regular expressions as one of the strongest tools for the parser. In this file a vector is continuously transformed by replacing various regular expressions in each element. The parser marks long syllables "-" and short or syllables with an unknown length "?" due to the fact that short syllables can often be made long for metrical purposes. 
 
 Each arrangement is written as a regular expression, for example: 
@@ -23,6 +29,8 @@ Each arrangement is written as a regular expression, for example:
     val arrang4_2="""\A(-|\?)\?\?(-|\?)(-|\?)(-|\?)(-|\?)(-|\?)\?\?(-|\?)\?\?(-|\?)(-|\?)\z""".r
 
 This accounts for the composition of the line by using the start of input (\A) and end of input (\z) characters. It also matches the specific arrangement, allowing for short syllables to become long, but long syllables cannot be marked short. This first parser produced the data found in Table 2. 
+
+**Table 2**
 
 |Arrangement|Count|
 |:-:|--- |
@@ -60,3 +68,22 @@ This accounts for the composition of the line by using the start of input (\A) a
 1_1|	2
 fails|	554
 sum|	15523  
+
+Note that 4 lines are missing from the sum total- I could not figure out the reason.
+***
+## Observations:
+I went through and scanned the first 100 lines of book one to check if there were any errors. While no lines were scanned incorrectly, a few interesting things happened. The first is in line 14 “στέμματ᾽ ἔχων ἐν χερσὶν ἑκηβόλου Ἀπόλλωνος.” The parser gave the following metrical reading: 
+
+     -   u   u|-  - | -  u  u|- u  u|- -| - x   
+    στέμματ᾽ ἔχων ἐν χερσὶν ἑκηβόλου Ἀπόλλωνος
+
+Instead of this reading:
+
+        -  u   u|-  u   u| -  -|- -|-  u u|-  x  
+      στέμματ᾽ ἔχων ἐν χερσὶν ἑκηβόλου Ἀπόλλωνος
+ 
+The parser chose the first reading over the second reading because of two vowels that were marked long by position. The first is ‘εν χ’ and the second is the first omicron in ‘Ἀπόλλωνος’. Perhaps this is the correct choice for this line, but it is indicative of what I saw in several lines. The parser never breaks the rules of long by position, or long by nature (except in the case of epic correption). My concern is that occasionally breaking one of these rules might be the better option. 
+
+My other concern, though I have found no evidence of this in the first 100 lines, is that there might be an instance where two different readings of the line are possible, or at least are possible according to this program, but the program only marks one. The parser matches the lines against the various hexameter arrangements one at a time, and if the line matches, it replaces the line with its identification number. So, if a line a could scan two different ways, it would just be marked as the first arrangement it was checked against that it matches. 
+	
+I also noticed that it seems lines that the program can’t scan appear in groups. 
