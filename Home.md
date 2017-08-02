@@ -97,7 +97,7 @@ At the suggestion of Prof. Smith, I started to turn parserByRegex2.sc into an ob
 
 |Possible Ways To Scan a Line| Count|
 |:-:|---|
-Failed|	562
+0|	562
 1|	14226
 2|	610
 3|	103
@@ -105,7 +105,7 @@ Failed|	562
 5|	2
 
 
-'Failed' refers to those lines to which the parser could not match any arrangement.
+'0' refers to those lines to which the parser could not match any arrangement.
 
 
 Table 4 Shows how many different times the scanner counted a possible arrangement (note that this is far over the total number of lines in *The Iliad*) :
