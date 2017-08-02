@@ -1,0 +1,1 @@
+This Wiki is a place for me to keep track of this project both technically and conceptually. My name is Liam Prendergast and I am working with Prof. Neel Smith. I received funding through the Ignite Fund Project Based Learning at College of the Holy Cross in Worcester, MA. 
