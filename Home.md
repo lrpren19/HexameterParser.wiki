@@ -10,7 +10,7 @@ Out of the six feet of a line of hexameter, five of them can either be a dactyl 
 
 |5 Dactyls |  4D 3S |    3D 2S   |    2D 3S   |  1D 4S | 5 Spondees |  
 |----------|--------|------------|------------|--------|------------| 
-| 5!/5!=1  | 5!/4!=5| 5!/(3!2!)=10 | 5!/(3!2!)=10 | 5!/4!=5|   5!/5!=1  |  
+| 5!/5!=1  | 5!/4!=5| 5!/(3!2!)=10 | 5!/(2!3!)=10 | 5!/4!=5|   5!/5!=1  |  
 
 Using this method, it becomes clear that a total of 32 different arrangements are possible. Without looking at anything but the number of syllables in a line the composition of a line can be determined. If you consider 5 spondees as the base line, each dactyl added contributes a single syllable to the total syllable count of the line, ranging from 12 to 17 syllables. While on their own individual syllables can have ambiguous length, within the context of the whole line their nature becomes clear. The methodology of this project is to first find what is known for certain and then attempt to complete the scansion of the whole line. 
 
@@ -69,7 +69,7 @@ This accounts for the composition of the line by using the start of input (\A) a
 fails|	554
 sum|	15523  
 
-Note that 4 lines are missing from the sum total- I could not figure out the reason.
+Note that 4 lines are missing from the sum total of lines in my text of _The Iliad_- I could not figure out the reason.
 ***
 ## Observations:
 I went through and scanned the first 100 lines of book one to check if there were any errors. While no lines were scanned incorrectly, a few interesting things happened. The first is in line 14 “στέμματ᾽ ἔχων ἐν χερσὶν ἑκηβόλου Ἀπόλλωνος.” The parser gave the following metrical reading: 
@@ -90,59 +90,129 @@ I also noticed that it seems lines that the program can’t scan appear in group
 
 #  HexameterParser.scala
 
-At the suggestion of Prof. Smith, I started to turn parserByRegex2.sc into an object containing a series of discrete functions in the file HexameterParser.scala. I made several small changes to the steps leading up to scanning the lines, but nothing drastic. I did, however, make a large change to the actual scanning process, described in the function 'scanner'. I addressed the problem of lines that can be scanned multiple ways according to the rules of the program. Table 3 the distribution of uncertain lines: 
+At the suggestion of Prof. Smith, I started to turn parserByRegex2.sc into an object containing a series of discrete functions in the file HexameterParser.scala. I made several small changes to the steps leading up to scanning the lines, but nothing drastic. I did, however, make a large change to the actual scanning process, described in the function 'scanner'. I addressed the problem of lines that can be scanned multiple ways according to the rules of the program. I also noticed double or triple epic correption among the failures (e.g. 1.138 "**οἴη ἐ**ν ἀθανάτοισιν ἀεικέα λοιγὸν ἀμῦναι"); I marked this as an issue and resolved it with a look ahead.Table 3 shows the distribution of possible scansions: 
 
 **Table 3**
 
 
 |Possible Ways To Scan a Line| Count|
 |:-:|---|
-0|	562
-1|	14226
-2|	610
-3|	103
-4|	24
-5|	2
-
+0|	434
+1|	14420
+2|	576
+3|	77
+4|	20  
 
 '0' refers to those lines to which the parser could not match any arrangement.
 
 
-Table 4 Shows how many different times the scanner counted a possible arrangement (note that this is far over the total number of lines in *The Iliad*) :
+Table 4 Shows how many different times the scanner counted a possible arrangement (note that the sum exceeds the number of lines in *The Iliad*) :
 
 **Table4**
 
 |Arrangement|Count|
 |:-:|---|
-1_1|	5
-2_1|	23
-2_2|	14
-2_3|	38
-2_4|	17
-2_5|	71
-3_1|	22
-3_2|	53
-3_3|	111
-3_4|	227
-3_5|	71
-3_6|	42
-3_7|	172
-3_8|	38
-3_9|	160
-3_10|	580
-4_1|	1235
-4_2|	539
-4_3|	272
-4_4|	86
-4_5|	507
-4_6|	953
-4_7|	194
-4_8|	997
-4_9|	183
-4_10|	57
-5_1|	2089
-5_2|	2165
-5_3|	737
-5_4|	1285
-5_5|	242
-6_1|	2676
+1_1	|	1
+2_1	|	12
+2_2	|	15
+2_3	|	29
+2_4	|	13
+2_5	|	61
+3_1	|	19
+3_2	|	43
+3_3	|	101
+3_4	|	228
+3_5	|	66
+3_6	|	38
+3_7	|	157
+3_8	|	37
+3_9	|	182
+3_10	|	565
+4_1	|	1188
+4_2	|	590
+4_3	|	261
+4_4	|	64
+4_5	|	524
+4_6	|	921
+4_7	|	174
+4_8	|	1025
+4_9	|	156
+4_10	|	51
+5_1	|	2051
+5_2	|	2237
+5_3	|	746
+5_4	|	1316
+5_5	|	212
+6_1	|	2800
+Sum     |      15883
+
+At this point I also created the file parserByRegex3.sc to preserve the first version and to use as a practice space to move code in and out of the REPL. 
+
+## The Mute-Liquid Exception:
+
+I noticed a pattern amongst the failures: the mute-liquid exception. An exception to the rule that states a vowel is long if it precedes two consonants is if the two consonants are a mute (κ,γ,χ,π,β,φ,τ,δ,θ) followed by a liquid (λ,ρ,μ,ν). I had previously ignored this exception. Although the code is easy applying this rule universally completed changes the results from Table 3. Tables 5 and 6 show the results if the only change to the code is to make all vowels uncertain followed by a mute and liquid. 
+
+**Table 5**  
+
+|Possible Ways To Scan a Line| Count|
+|:-:|---|
+0	|	112
+1	|	13966
+2	|	1121
+3	|	260
+4	|	53
+5	|	6
+6	|	4
+7	|	3
+10	|	2  
+ 
+  
+
+
+|Arrangement|Count|
+|:-:|---|
+1_1	|	1
+2_1	|	14
+2_2	|	15
+2_3	|	32
+2_4	|	18
+2_5	|	63
+3_1	|	24
+3_2	|	57
+3_3	|	109
+3_4	|	283
+3_5	|	75
+3_6	|	44
+3_7	|	186
+3_8	|	40
+3_9	|	221
+3_10	|	615
+4_1	|	1259
+4_2	|	674
+4_3	|	305
+4_4	|	84
+4_5	|	665
+4_6	|	1018
+4_7	|	206
+4_8	|	1086
+4_9	|	173
+4_10	|	61
+5_1	|	2226
+5_2	|	2330
+5_3	|	884
+5_4	|	1405
+5_5	|	245
+6_1	|	2877
+sum	|	17295		 
+
+While this method more than halves the number of lines on which the parser fails, it also introduces more ambiguity to the rest of the lines. This is a great example of a wider pattern I have noticed while creating this program. The more rules placed on the hexameter, the harder it is to scan. If we marked every syllable ambiguous, the parser would scan all the lines except those outside of the 12-17 syllable range. The parser, however, would claim that each line could be scanned multiple different ways. So with the mute-liquid exception more ambiguity is introduced, less syllables are marked long, so there are less failures, but this means that there are also more lines that can be scanned multiple ways.   
+
+The two lines that can be scanned 10 different ways are a clear outlier and worth examining:
+
+      6.89   οἴξασα κληῗδι θύρας ἱεροῖο δόμοιο    -??????????????
+
+      24.318 ἀνέρος ἀφνειοῖο ἐῢ κληῗσ' ἀραρυῖα    ???????????????
+
+In the case of these two lines the parser claims that they can be scanned as any of the arrangements of composition 4 (3 dactyls, 2 spondees, 1 anceps).
+
+
