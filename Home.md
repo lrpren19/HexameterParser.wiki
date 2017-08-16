@@ -207,12 +207,5 @@ sum	|	17295
 
 While this method more than halves the number of lines on which the parser fails, it also introduces more ambiguity to the rest of the lines. This is a great example of a wider pattern I have noticed while creating this program. The more rules placed on the hexameter, the harder it is to scan. If we marked every syllable ambiguous, the parser would scan all the lines except those outside of the 12-17 syllable range. The parser, however, would claim that each line could be scanned multiple different ways. So with the mute-liquid exception more ambiguity is introduced, less syllables are marked long, so there are less failures, but this means that there are also more lines that can be scanned multiple ways.   
 
-The two lines that can be scanned 10 different ways are a clear outlier and worth examining:
-
-      6.89   οἴξασα κληῗδι θύρας ἱεροῖο δόμοιο    -??????????????
-
-      24.318 ἀνέρος ἀφνειοῖο ἐῢ κληῗσ' ἀραρυῖα    ???????????????
-
-In the case of these two lines the parser claims that they can be scanned as any of the arrangements of composition 4 (3 dactyls, 2 spondees, 1 anceps).
-
+After consulting with Profs. Ebbott and Smith, as well as reviewing the data, it became clear that the liquid consonant exception is just that- an exception. Introducing it as a rule produces more problems than it fixes. Instead the liquid-mute exception is only applied to those lines that cannot be scanned otherwise. 
 
